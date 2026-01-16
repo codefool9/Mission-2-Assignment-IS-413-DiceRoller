@@ -6,10 +6,12 @@ namespace DiceRollerProject
     {
         public static void Main(string[] args)
         {
+            // welcoming message and user input
             Console.WriteLine("Welcome to the dice throwing simulator");
             Console.WriteLine("How many dice rolls would you like to simulate?");
             int numOfRolls = int.Parse(Console.ReadLine() ?? "0");
 
+            // creates a new instance of the dice simulator and gets the results
             DiceSimulator simulator = new DiceSimulator();
             int[] rollResults = simulator.DiceCalculator(numOfRolls);
             Console.WriteLine($"DICE ROLLING SIMULATION RESULTS");
@@ -31,6 +33,7 @@ namespace DiceRollerProject
     {
         public int[] DiceCalculator(int rolls)
         {
+            // simulates rolling two six-sided dice
             int dice = 2;
             Random rand = new Random();
             int[] results = new int[dice * 6 + 1];
